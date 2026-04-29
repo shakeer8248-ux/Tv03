@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Movie Library</title>
+    <style>
+        body { background-color: #111; color: white; font-family: sans-serif; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #e50914; }
+        
+        /* Video Player Styling */
+        #player-container { width: 100%; max-width: 900px; margin: 0 auto 30px auto; }
+        video { width: 100%; border: 2px solid #333; background: black; }
+
+        /* Movie Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; padding: 10px; }
+        .movie-card { 
+            background: #222; border-radius: 8px; padding: 15px; text-align: center; 
+            cursor: pointer; transition: transform 0.2s, background 0.2s;
+        }
+        .movie-card:hover, .movie-card:focus { 
+            background: #e50914; transform: scale(1.05); outline: none; 
+        }
+        .movie-card p { margin: 10px 0 0 0; font-size: 14px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>My Movie Library</h1>
+
+    <div id="player-container">
+        <video id="mainPlayer" controls autoplay>
+            <source id="videoSource" src="" type="video/mp4">
+            Your TV browser does not support HTML5 video.
+        </video>
+    </div>
+
+    <div class="grid" id="movieGrid">
+        </div>
+
+    <script>
+        // Replace FILE_ID_X with your actual Google Drive File IDs
+        const movies = [
+            { title: "Movie 1", id: "1JxG9gDuumNOFFMf0-fSZAp8jpkknoBrH" },
+            { title: "Movie 2", id: "FILE_ID_2" },
+            { title: "Movie 3", id: "FILE_ID_3" },
+            { title: "Movie 4", id: "FILE_ID_4" },
+            { title: "Movie 5", id: "FILE_ID_5" },
+            { title: "Movie 6", id: "FILE_ID_6" },
+            { title: "Movie 7", id: "FILE_ID_7" },
+            { title: "Movie 8", id: "FILE_ID_8" },
+            { title: "Movie 9", id: "FILE_ID_9" },
+            { title: "Movie 10", id: "FILE_ID_10" }
+        ];
+
+        const player = document.getElementById('mainPlayer');
+        const source = document.getElementById('videoSource');
+        const grid = document.getElementById('movieGrid');
+
+        function playMovie(id) {
+            const directLink = `https://drive.google.com/uc?export=download&id=${id}`;
+            source.src = directLink;
+            player.load();
+            player.play();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Generate the UI
+        movies.forEach(movie => {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.tabIndex = 0; // Makes it focusable for TV remotes
+            card.innerHTML = `<p>${movie.title}</p>`;
+            
+            // Play on click or "Enter" key for TV remote
+            card.onclick = () => playMovie(movie.id);
+            card.onkeydown = (e) => { if(e.key === 'Enter') playMovie(movie.id); };
+            
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
